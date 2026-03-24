@@ -26,6 +26,7 @@ export default function KaizenDCA() {
   const [error, setError] = useState(null);
   const [ctaEmail, setCtaEmail] = useState('');
   const [coinDropdownOpen, setCoinDropdownOpen] = useState(false);
+  const [coinSearch, setCoinSearch] = useState('');
   const [isCustomDate, setIsCustomDate] = useState(false);
   const [customStartDate, setCustomStartDate] = useState('');
   const [customEndDate, setCustomEndDate] = useState('');
@@ -40,6 +41,16 @@ export default function KaizenDCA() {
     }
     return lookback;
   }, [isCustomDate, customStartDate, customEndDate, lookback]);
+
+  // Filter coins based on search
+  const filteredCoins = useMemo(() => {
+    if (!coinSearch.trim()) return COINS;
+    const search = coinSearch.toLowerCase();
+    return COINS.filter(c =>
+      c.name.toLowerCase().includes(search) ||
+      c.symbol.toLowerCase().includes(search)
+    );
+  }, [coinSearch]);
 
   useEffect(() => {
     let cancelled = false;
@@ -233,33 +244,75 @@ export default function KaizenDCA() {
                   border: '1px solid rgba(255,255,255,0.06)',
                   borderRadius: 8,
                   marginTop: 4,
-                  maxHeight: 240,
-                  overflowY: 'auto',
+                  overflow: 'hidden',
                 }}>
-                  {COINS.map((c) => (
-                    <button
-                      key={c.id}
-                      onClick={() => { setSelectedCoin(c); setCoinDropdownOpen(false); }}
+                  {/* Search Input */}
+                  <div style={{
+                    padding: '8px 12px',
+                    borderBottom: '1px solid rgba(255,255,255,0.06)',
+                  }}>
+                    <input
+                      type="text"
+                      placeholder="Search 250+ tokens..."
+                      value={coinSearch}
+                      onChange={(e) => setCoinSearch(e.target.value)}
+                      autoFocus
                       style={{
                         width: '100%',
-                        background: c.id === selectedCoin.id ? 'rgba(255,255,255,0.04)' : 'transparent',
-                        border: 'none',
-                        padding: '10px 16px',
+                        boxSizing: 'border-box',
+                        background: 'rgba(0,0,0,0.3)',
+                        border: '1px solid rgba(255,255,255,0.08)',
+                        borderRadius: 6,
+                        padding: '8px 12px',
                         color: '#F5F5F4',
-                        fontSize: 14,
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 8,
+                        fontSize: 13,
+                        outline: 'none',
                         fontFamily: 'inherit',
-                        borderBottom: '1px solid rgba(255,255,255,0.03)',
                       }}
-                    >
-                      <span style={{ width: 6, height: 6, borderRadius: '50%', background: c.color }} />
-                      <span style={{ fontWeight: 500 }}>{c.symbol}</span>
-                      <span style={{ color: '#78716C' }}>{c.name}</span>
-                    </button>
-                  ))}
+                    />
+                  </div>
+                  {/* Coin List */}
+                  <div style={{ maxHeight: 280, overflowY: 'auto' }}>
+                    {filteredCoins.length === 0 ? (
+                      <div style={{
+                        padding: '16px',
+                        textAlign: 'center',
+                        color: '#78716C',
+                        fontSize: 13,
+                      }}>
+                        No tokens found
+                      </div>
+                    ) : (
+                      filteredCoins.map((c) => (
+                        <button
+                          key={c.id}
+                          onClick={() => {
+                            setSelectedCoin(c);
+                            setCoinDropdownOpen(false);
+                            setCoinSearch('');
+                          }}
+                          style={{
+                            width: '100%',
+                            background: c.id === selectedCoin.id ? 'rgba(255,255,255,0.04)' : 'transparent',
+                            border: 'none',
+                            padding: '10px 16px',
+                            color: '#F5F5F4',
+                            fontSize: 14,
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 8,
+                            fontFamily: 'inherit',
+                            borderBottom: '1px solid rgba(255,255,255,0.03)',
+                          }}
+                        >
+                          <span style={{ width: 6, height: 6, borderRadius: '50%', background: c.color }} />
+                          <span style={{ fontWeight: 500 }}>{c.symbol}</span>
+                          <span style={{ color: '#78716C' }}>{c.name}</span>
+                        </button>
+                      ))
+                    )}
+                  </div>
                 </div>
               )}
             </div>
