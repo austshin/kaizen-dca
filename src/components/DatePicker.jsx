@@ -107,7 +107,6 @@ export default function DatePicker({ value, onChange, label, minDate, maxDate })
           position: 'absolute',
           top: '100%',
           left: 0,
-          right: 0,
           zIndex: 100,
           marginTop: 4,
           background: 'rgba(18,18,20,0.98)',
@@ -117,6 +116,7 @@ export default function DatePicker({ value, onChange, label, minDate, maxDate })
           borderRadius: 12,
           padding: 16,
           boxShadow: '0 16px 48px rgba(0,0,0,0.5)',
+          minWidth: 280,
         }}>
           {/* Header */}
           <div style={{

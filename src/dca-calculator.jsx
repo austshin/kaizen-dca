@@ -167,7 +167,7 @@ export default function KaizenDCA() {
         }} />
       </div>
 
-      <div style={{ maxWidth: 800, margin: '0 auto', padding: '48px 24px', position: 'relative' }}>
+      <div className="main-container" style={{ maxWidth: 800, margin: '0 auto', padding: '48px 24px', position: 'relative' }}>
 
         {/* Header */}
         <header style={{ marginBottom: 48 }}>
@@ -191,7 +191,7 @@ export default function KaizenDCA() {
         </header>
 
         {/* Controls */}
-        <div style={{
+        <div className="controls-grid" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(2, 1fr)',
           gap: 16,
@@ -369,7 +369,7 @@ export default function KaizenDCA() {
               display: 'block',
               marginBottom: 8,
             }}>Frequency</label>
-            <div style={{ display: 'flex', gap: 4 }}>
+            <div className="frequency-buttons" style={{ display: 'flex', gap: 4 }}>
               {FREQUENCIES.map((f) => (
                 <button
                   key={f.value}
@@ -404,7 +404,7 @@ export default function KaizenDCA() {
               display: 'block',
               marginBottom: 8,
             }}>Lookback</label>
-            <div style={{ display: 'flex', gap: 4 }}>
+            <div className="lookback-buttons" style={{ display: 'flex', gap: 4 }}>
               {PRESETS.map((p) => (
                 <button
                   key={p.days}
@@ -450,7 +450,7 @@ export default function KaizenDCA() {
 
         {/* Custom Date Range */}
         {isCustomDate && (
-          <div style={{
+          <div className="date-picker-row" style={{
             display: 'flex',
             gap: 12,
             marginBottom: 32,
@@ -545,7 +545,7 @@ export default function KaizenDCA() {
                 letterSpacing: '0.08em',
                 marginBottom: 8,
               }}>Portfolio Value</div>
-              <div style={{
+              <div className="hero-value" style={{
                 fontSize: 42,
                 fontWeight: 500,
                 fontFamily: '"SF Mono", "JetBrains Mono", monospace',
@@ -572,7 +572,7 @@ export default function KaizenDCA() {
             </div>
 
             {/* Stats Strip */}
-            <div style={{
+            <div className="stats-strip" style={{
               display: 'flex',
               background: 'rgba(255,255,255,0.03)',
               backdropFilter: 'blur(40px)',
@@ -734,8 +734,8 @@ export default function KaizenDCA() {
               }}>
                 Trade History · {result.purchases.length} purchases
               </div>
-              <div style={{ maxHeight: 280, overflowY: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+              <div className="trade-table-wrapper" style={{ maxHeight: 280, overflowY: 'auto' }}>
+                <table className="trade-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
                   <thead>
                     <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
                       {['Date', 'Price', 'Amount', 'Value'].map((h) => (
@@ -805,7 +805,7 @@ export default function KaizenDCA() {
               }}>
                 Join Kaizen for free trading insights, educational content, and a community of 28K+ traders.
               </p>
-              <div style={{
+              <div className="cta-form" style={{
                 display: 'flex',
                 gap: 8,
                 maxWidth: 380,
